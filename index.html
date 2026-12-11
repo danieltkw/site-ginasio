@@ -1,0 +1,615 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Ginásio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--accent); }
+
+    nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    nav a:hover { color: var(--text); }
+
+    .hero {
+      position: relative;
+      min-height: 62vh;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(to right, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.55)),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/GymNation_gym_interior_2024.jpg?width=1400") center/cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 1.25rem;
+      width: 100%;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      max-width: 650px;
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      max-width: 560px;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 600;
+      padding: 0.7rem 1.25rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .btn:hover { background: var(--accent-hover); color: var(--text); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-top: -2.2rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .stat-label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-value { font-size: 1.6rem; font-weight: 700; margin: 0.25rem 0; }
+
+    .progress {
+      height: 8px;
+      background: var(--bg);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 48%;
+      transition: width 0.4s ease;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      font-size: 0.95rem;
+    }
+
+    /* Galeria */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    .gallery-item figcaption {
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    /* Filtros e Aulas */
+    .controls {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #052e16;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .meta { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
+
+    /* Planos */
+    .billing-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.92rem;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .plan-price {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0.75rem 0;
+    }
+
+    .plan-price span { font-size: 0.9rem; color: var(--muted); font-weight: 400; }
+
+    .plan-list {
+      list-style: none;
+      margin: 1rem 0 1.25rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .plan-list li { padding: 0.25rem 0; }
+    .plan-list li::before { content: "• "; color: var(--accent); }
+
+    /* Formulário */
+    form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      max-width: 720px;
+    }
+
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; }
+
+    input, select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .full-row { grid-column: 1 / -1; }
+
+    #form-msg {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--accent);
+      min-height: 1.2rem;
+    }
+
+    /* Lightbox */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-content {
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .modal-content img {
+      max-height: 78vh;
+      max-width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .modal-caption { margin-top: 0.75rem; color: var(--text); font-size: 0.95rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">APEX<span>GINÁSIO</span></a>
+      <nav>
+        <a href="#espacos">Espaços</a>
+        <a href="#aulas">Aulas</a>
+        <a href="#planos">Planos</a>
+        <a href="#contacto">Inscrição</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Treino de força, cardio e condicionamento em horário alargado</h1>
+      <p>Instalações equipadas para musculação, treino funcional e aulas de grupo. Dados apresentados nesta página são simulados para fins académicos.</p>
+      <a href="#contacto" class="btn">Agendar aula experimental</a>
+      <a href="#planos" class="btn btn-outline" style="margin-left: 0.5rem;">Ver planos</a>
+    </div>
+  </section>
+
+  <main>
+    <div class="container" style="padding-top: 0;">
+      <div class="stats-bar">
+        <div class="card">
+          <div class="stat-label">Lotação atual (simulada)</div>
+          <div class="stat-value"><span id="occ-pct">48</span>%</div>
+          <div class="progress"><div class="progress-fill" id="occ-bar"></div></div>
+          <div class="meta"><span id="occ-count">58</span> / 120 utilizadores</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Horário de funcionamento</div>
+          <div class="stat-value">06:00 - 23:00</div>
+          <div class="meta">Segunda a Sábado | Dom: 08:00 - 18:00</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Área de treino</div>
+          <div class="stat-value">1 450 m²</div>
+          <div class="meta">4 zonas dedicadas + balneários</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="espacos" class="container">
+      <h2>Espaços e Equipamentos</h2>
+      <p class="section-sub">Clique em qualquer imagem para ampliar.</p>
+      <div class="gallery-grid" id="gallery">
+        <figure class="gallery-item" data-caption="Zona principal de musculação e máquinas guiadas">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/GymNation_gym_interior_2024.jpg?width=1000" alt="Interior do ginásio com máquinas de musculação">
+          <figcaption>Zona de Musculação</figcaption>
+        </figure>
+        <figure class="gallery-item" data-caption="Área de pesos livres e barras olímpicas">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Free_weights_in_a_gym.jpg?width=1000" alt="Pesos livres num ginásio">
+          <figcaption>Pesos Livres</figcaption>
+        </figure>
+        <figure class="gallery-item" data-caption="Conjunto de halteres de 2 kg a 50 kg">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gym_Dumbbells_For_Working_Out_(193383405).jpeg?width=1000" alt="Halteres alinhados em suporte">
+          <figcaption>Área de Halteres</figcaption>
+        </figure>
+        <figure class="gallery-item" data-caption="Passadeiras e zona cardiovascular">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Treadmill-gym.jpg?width=1000" alt="Passadeiras de corrida no ginásio">
+          <figcaption>Zona Cardio</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="aulas" class="container">
+      <h2>Mapa de Aulas</h2>
+      <p class="section-sub">Filtre por modalidade para consultar horários e vagas simuladas.</p>
+      <div class="controls" id="class-filters">
+        <button class="filter-btn active" data-cat="Todas">Todas</button>
+        <button class="filter-btn" data-cat="Força">Força</button>
+        <button class="filter-btn" data-cat="Cardio">Cardio</button>
+        <button class="filter-btn" data-cat="Mobilidade">Mobilidade</button>
+      </div>
+      <div class="classes-grid" id="classes-grid"></div>
+    </section>
+
+    <section id="planos" class="container">
+      <h2>Planos de Adesão</h2>
+      <p class="section-sub">Valores simulados. Alterne entre faturação mensal e anual.</p>
+      <div class="billing-toggle">
+        <button class="filter-btn active" id="btn-mensal">Mensal</button>
+        <button class="filter-btn" id="btn-anual">Anual (-15%)</button>
+      </div>
+      <div class="plans-grid" id="plans-grid"></div>
+    </section>
+
+    <section id="contacto" class="container">
+      <h2>Agendar Visita / Inscrição</h2>
+      <p class="section-sub">Simulação de submissão no navegador (sem envio para servidor).</p>
+      <div class="card">
+        <form id="signup-form">
+          <div>
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" required placeholder="Ex.: Ana Silva">
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" required placeholder="ana@exemplo.pt">
+          </div>
+          <div>
+            <label for="plano">Plano de interesse</label>
+            <select id="plano">
+              <option value="Base">Base</option>
+              <option value="Total">Total</option>
+              <option value="Performance">Performance</option>
+            </select>
+          </div>
+          <div class="full-row">
+            <button type="submit" class="btn">Confirmar pedido</button>
+            <div id="form-msg"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="lightbox" aria-hidden="true">
+    <div class="modal-content">
+      <img id="modal-img" src="" alt="">
+      <div class="modal-caption" id="modal-caption"></div>
+      <button class="btn btn-outline" id="modal-close" style="margin-top: 1rem;">Fechar</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container" style="padding: 0;">
+      <p>Apex Ginásio (projeto académico com dados simulados).</p>
+      <p style="margin-top: 0.4rem;">
+        Créditos de imagens (Wikimedia Commons):
+        <a href="https://commons.wikimedia.org/wiki/File:GymNation_gym_interior_2024.jpg" target="_blank" rel="noopener">GymNation interior</a> |
+        <a href="https://commons.wikimedia.org/wiki/File:Free_weights_in_a_gym.jpg" target="_blank" rel="noopener">KeepActive (CC BY-SA 4.0)</a> |
+        <a href="https://commons.wikimedia.org/wiki/File:Gym_Dumbbells_For_Working_Out_(193383405).jpeg" target="_blank" rel="noopener">Sterling (CC BY 3.0)</a> |
+        <a href="https://commons.wikimedia.org/wiki/File:Treadmill-gym.jpg" target="_blank" rel="noopener">GhoziSeptiandri (CC BY-SA 4.0)</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Dados simulados de aulas
+    const aulas = [
+      { nome: "Halterofilismo Base", cat: "Força", dia: "Segunda / Quarta", hora: "18:30", instrutor: "Rui Costa", vagas: 6 },
+      { nome: "HIIT Circuito", cat: "Cardio", dia: "Terça / Quinta", hora: "19:00", instrutor: "Inês Martins", vagas: 4 },
+      { nome: "Spinning Indoor", cat: "Cardio", dia: "Segunda a Sexta", hora: "07:30", instrutor: "Tiago Neves", vagas: 9 },
+      { nome: "Treino Funcional", cat: "Força", dia: "Terça / Quinta", hora: "18:00", instrutor: "Carla Sousa", vagas: 5 },
+      { nome: "Mobilidade e Core", cat: "Mobilidade", dia: "Quarta / Sexta", hora: "12:30", instrutor: "Sofia Ramos", vagas: 11 },
+      { nome: "Alongamento Pós-Treino", cat: "Mobilidade", dia: "Sábado", hora: "10:30", instrutor: "Sofia Ramos", vagas: 8 }
+    ];
+
+    const classesGrid = document.getElementById("classes-grid");
+    const filterBtns = document.querySelectorAll("#class-filters .filter-btn");
+
+    function renderAulas(categoria) {
+      const filtradas = categoria === "Todas" ? aulas : aulas.filter(a => a.cat === categoria);
+      classesGrid.innerHTML = filtradas.map(a => `
+        <div class="card">
+          <span class="tag">${a.cat}</span>
+          <h3>${a.nome}</h3>
+          <div class="meta">${a.dia} | ${a.hora}</div>
+          <div class="meta">Instrutor: ${a.instrutor} | Vagas: ${a.vagas}</div>
+        </div>
+      `).join("");
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderAulas(btn.dataset.cat);
+      });
+    });
+
+    renderAulas("Todas");
+
+    // 2. Planos com alternância Mensal / Anual
+    const planos = [
+      { nome: "Base", mensal: 29, itens: ["Acesso 06:00 - 17:00", "Sala de musculação e cardio", "Avaliação inicial"] },
+      { nome: "Total", mensal: 39, itens: ["Acesso em horário completo", "Todas as aulas de grupo", "Avaliação física trimestral"] },
+      { nome: "Performance", mensal: 59, itens: ["Acesso em horário completo", "Aulas de grupo incluídas", "2 sessões mensais de treino personalizado"] }
+    ];
+
+    let ciclo = "mensal";
+    const plansGrid = document.getElementById("plans-grid");
+    const btnMensal = document.getElementById("btn-mensal");
+    const btnAnual = document.getElementById("btn-anual");
+
+    function renderPlanos() {
+      plansGrid.innerHTML = planos.map(p => {
+        const valor = ciclo === "mensal" ? p.mensal : (p.mensal * 0.85).toFixed(2);
+        return `
+          <div class="card">
+            <h3>${p.nome}</h3>
+            <div class="plan-price">${valor} € <span>/ mês</span></div>
+            <ul class="plan-list">${p.itens.map(i => `<li>${i}</li>`).join("")}</ul>
+            <button class="btn btn-outline" onclick="selecionarPlano('${p.nome}')">Selecionar ${p.nome}</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selecionarPlano(nome) {
+      document.getElementById("plano").value = nome;
+      document.getElementById("contacto").scrollIntoView({ behavior: "smooth" });
+    }
+
+    btnMensal.addEventListener("click", () => {
+      ciclo = "mensal";
+      btnMensal.classList.add("active");
+      btnAnual.classList.remove("active");
+      renderPlanos();
+    });
+
+    btnAnual.addEventListener("click", () => {
+      ciclo = "anual";
+      btnAnual.classList.add("active");
+      btnMensal.classList.remove("active");
+      renderPlanos();
+    });
+
+    renderPlanos();
+
+    // 3. Simulação de variação da lotação a cada 8 segundos
+    setInterval(() => {
+      const count = Math.floor(Math.random() * (85 - 35 + 1)) + 35;
+      const pct = Math.round((count / 120) * 100);
+      document.getElementById("occ-count").textContent = count;
+      document.getElementById("occ-pct").textContent = pct;
+      document.getElementById("occ-bar").style.width = pct + "%";
+    }, 8000);
+
+    // 4. Lightbox da galeria
+    const modal = document.getElementById("lightbox");
+    const modalImg = document.getElementById("modal-img");
+    const modalCaption = document.getElementById("modal-caption");
+
+    document.querySelectorAll(".gallery-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const img = item.querySelector("img");
+        modalImg.src = img.src;
+        modalImg.alt = img.alt;
+        modalCaption.textContent = item.dataset.caption;
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    function fecharModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("modal-close").addEventListener("click", fecharModal);
+    modal.addEventListener("click", e => { if (e.target === modal) fecharModal(); });
+
+    // 5. Formulário simulado
+    document.getElementById("signup-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const nome = document.getElementById("nome").value.trim();
+      const plano = document.getElementById("plano").value;
+      document.getElementById("form-msg").textContent =
+        `Registo simulado recebido para ${nome} (Plano ${plano}).`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
+
+
+
